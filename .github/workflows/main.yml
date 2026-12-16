@@ -16,7 +16,8 @@ jobs:
         shell: bash
         run: |
           ZIP_FILE=""
-          if [ -f ReelsGuard-v2.zip ]; then ZIP_FILE="ReelsGuard-v2.zip";
+          if [ -f ReelsGuard-v3.zip ]; then ZIP_FILE="ReelsGuard-v3.zip";
+          elif [ -f ReelsGuard-v2.zip ]; then ZIP_FILE="ReelsGuard-v2.zip";
           elif [ -f ReelsGuard-v1.zip ]; then ZIP_FILE="ReelsGuard-v1.zip"; fi
           if [ -n "$ZIP_FILE" ]; then
             echo "$ZIP_FILE found - unzipping..."
@@ -44,7 +45,7 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
-        with:
+          with:
           packages: "platform-tools platforms;android-34 build-tools;34.0.0"
 
       - name: Set up Gradle 8.7
